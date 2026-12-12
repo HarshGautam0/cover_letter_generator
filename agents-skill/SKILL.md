@@ -21,6 +21,10 @@ Use this skill when the user wants to create, tailor, edit, or export a job-spec
 4. Extract the candidate's name, contact details, skills, work history, achievements, and education. Treat the resume as the source of truth.
 5. Compare the resume with the job description. Select only relevant, supported qualifications and achievements.
 6. Draft a concise, professional, specific cover letter. Never invent employers, dates, degrees, skills, achievements, metrics, or responsibilities. Do not claim experience that is not in the resume.
+
+   - Do not assume the resume will be attached to the job application just because the user uploaded it to the AI agent.
+   - Only include phrases such as "I have attached my resume" when the user explicitly confirms that the resume will accompany the application.
+   - If attachment status is unknown, use a neutral closing such as "Thank you for considering my application. I would welcome the opportunity to discuss my qualifications further."
 7. Show the draft to the user and allow edits. Ask which design to use: Classic, Modern, or Minimal. If the user does not choose, use Modern.
 8. Create a JSON input file following `references/input-format.md`, then run from the skill directory:
    `python scripts/create_cover_letter.py input.json --output cover-letter.pdf`
