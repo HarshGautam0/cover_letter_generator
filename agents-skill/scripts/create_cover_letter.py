@@ -167,11 +167,10 @@ def build_pdf(data, output_path):
         "Application for " + safe_text(job_title), subject_style
     ))
 
-        for paragraph in re.split(r"\n\s*\n", body):
+    for paragraph in re.split(r"\n\s*\n", body):
         paragraph = paragraph.strip()
         if paragraph:
             story.append(Paragraph(safe_text(paragraph), body_style))
-
     story.append(KeepTogether([
         Spacer(1, 3*mm),
         Paragraph("Yours sincerely,", body_style),
