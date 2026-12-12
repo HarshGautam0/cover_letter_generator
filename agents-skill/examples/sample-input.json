@@ -1,0 +1,16 @@
+{
+  "candidate": {
+    "name": "Alex Morgan",
+    "email": "alex@example.com",
+    "phone": "+1 555 0100",
+    "location": "Austin, TX"
+  },
+  "company": {
+    "name": "Example Company",
+    "job_title": "Software Engineer",
+    "hiring_manager": "Hiring Manager"
+  },
+  "template": "modern",
+  "date": "12 December 2026",
+  "body": "Dear Hiring Manager,\n\nI am writing to apply for the Software Engineer position at Example Company. My experience and skills align with the role's requirements.\n\nThank you for your time and consideration. I would welcome the opportunity to discuss my application."
+}
