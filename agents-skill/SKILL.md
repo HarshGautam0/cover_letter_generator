@@ -28,13 +28,21 @@ Use this skill when the user wants to create, tailor, edit, or export a job-spec
    - Only include phrases such as "I have attached my resume" when the user explicitly confirms that the resume will accompany the application.
    - If attachment status is unknown, use a neutral closing such as "Thank you for considering my application. I would welcome the opportunity to discuss my qualifications further."
 7. Show the draft to the user and allow edits. Ask which design to use: Classic, Modern, or Minimal. If the user does not choose, use Modern.
-   `python -m pip install -r scripts/requirements.txt` (only with permission, if dependencies are missing).
 
- Then run:
-   `python scripts/create_cover_letter.py input.json --output cover-letter.pdf`
-   If the command fails because ReportLab is missing, explain the dependency and ask permission before installing it.
-9. Confirm that the PDF exists and is non-empty before offering it. If PDF generation is unavailable, provide the approved letter as text instead.   
-- If PDF generation fails, inspect the error and explain the problem. Do not claim that a PDF was created unless the output file exists and is non-empty.
+8. Create a JSON input file following "references/input-format.md".
+   
+   - If dependencies are missing, explain the requirement and ask permission before installing them:
+     "python -m pip install -r scripts/requirements.txt"
+   
+   - Run the PDF generator from the skill directory:
+     "python scripts/create_cover_letter.py input.json --output cover-letter.pdf"
+   
+   - If the command fails because ReportLab is missing, explain the dependency and ask permission before installing it.
+
+9. Confirm that the PDF exists and is non-empty before offering it. If PDF generation is unavailable, provide the approved letter as text instead.
+   
+   - If PDF generation fails, inspect the error and explain the problem. Do not claim that a PDF was created unless the output file exists and is non-empty.
+
 10. Provide the generated PDF to the user. State the selected template and remind them to review names, dates, and claims before sending.
 
 ## Template styles
