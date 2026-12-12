@@ -30,7 +30,15 @@ def build_pdf(data, output_path):
     name = str(candidate.get("name") or "").strip()
     company_name = str(company.get("name") or "").strip()
     job_title = str(company.get("job_title") or "").strip()
+    
     body = str(data.get("body") or "").strip()
+
+    # Remove a closing and signature if already included in the body.
+    closing_pattern = (
+        r"\s*(?:Yours sincerely|Sincerely|Best regards|Kind regards|Regards)"
+        r"\s*,?\s*(?:\n\s*" + re.escape(name) + r")?\s*$"
+    )
+    body = re.sub(closing_pattern, "", body, flags=re.IGNORECASE).rstrip()
 
     missing = [label for label, value in (
         ("candidate.name", name),
@@ -159,17 +167,18 @@ def build_pdf(data, output_path):
         "Application for " + safe_text(job_title), subject_style
     ))
 
-    for paragraph in re.split(r"\n\s*\n", body):
+        for paragraph in re.split(r"\n\s*\n", body):
         paragraph = paragraph.strip()
         if paragraph:
             story.append(Paragraph(safe_text(paragraph), body_style))
 
-    story.append(Spacer(1, 3*mm))
-    story.append(Paragraph("Yours sincerely,", body_style))
-    story.append(Spacer(1, 7*mm))
-    story.append(Paragraph("<b>" + safe_text(name) + "</b>", meta_style))
+    story.append(KeepTogether([
+        Spacer(1, 3*mm),
+        Paragraph("Yours sincerely,", body_style),
+        Spacer(1, 7*mm),
+        Paragraph("<b>" + safe_text(name) + "</b>", meta_style),
+    ]))
     doc.build(story)
-
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
