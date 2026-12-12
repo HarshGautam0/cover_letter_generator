@@ -1,95 +1,203 @@
-# Cover Letter Designer
 
-A simple, privacy-friendly web app that creates formal, tailored cover letters from your resume and the details of the job you are applying for. It runs entirely in your browser: no API key, no account, and no server.
+# Cover Letter Generator
+
+A privacy-friendly Cover Letter Generator that helps users create professional, tailored cover letters using their resume and job description.
+
+This repository contains two components:
+
+1. **Cover Letter Designer** – A browser-based application.
+2. **Agensi AI Agent Skill** – An AI agent skill for generating professional cover letters.
+
+---
 
 ## Features
 
-- **Resume upload:** Accepts PDF and DOCX files and fills in your name, contact details, skills, experience, and education automatically.
-- **Tailored letters:** Matches your skills against the job description and key requirements to highlight the most relevant points.
-- **Three templates:** Classic (serif, centred header), Modern (coloured header band), and Minimal (clean and left-aligned).
-- **PDF download:** Exports an A4 PDF formatted for the chosen template.
-- **Editable preview:** Edit the letter text directly, with the preview updating as you type.
-- **Saved letters:** Store letters for different companies in your browser and reload or delete them later.
-- **Copy text:** Copy the letter body to the clipboard in one click.
-- **Private by design:** Resume data is read and processed locally. Nothing is uploaded to a server.
+### Browser Application
 
-## Project Structure
+- **Resume Upload:** Supports PDF and DOCX resumes.
+- **Tailored Letters:** Matches resume skills and experience with job requirements.
+- **Three Templates:** Classic, Modern, and Minimal.
+- **PDF Download:** Exports professional A4 cover letters.
+- **Editable Preview:** Edit generated cover letter content.
+- **Saved Letters:** Save and reload letters in browser storage.
+- **Copy Text:** Copy generated letter content.
+- **Privacy-Friendly:** Resume processing happens locally in the browser.
 
+### AI Agent Skill
+
+- Generates professional cover letters.
+- Uses resume information and job descriptions.
+- Highlights relevant skills and experience.
+- Supports Classic, Modern, and Minimal styles.
+- Generates PDF cover letters using Python.
+- Includes input documentation and example files.
+
+---
+
+## Repository Structure
+
+```text
+cover_letter_generator/
+│
+├── index.html
+├── designer.html
+├── app.js
+├── style.css
+├── favicon.ico
+├── README.md
+│
+└── agents-skill/
+    ├── SKILL.md
+    ├── README.md
+    │
+    ├── scripts/
+    │   ├── create_cover_letter.py
+    │   └── requirements.txt
+    │
+    ├── references/
+    │   └── input-format.md
+    │
+    ├── examples/
+    │   └── sample-input.json
+    │
+    └── templates/
+        ├── README.md
+        ├── classic.md
+        ├── modern.md
+        └── minimal.md
 ```
-cover-letter-designer/
-├── index.html      # Home page
-├── designer.html   # The cover letter designer app
-├── styles.css      # All styling (home page and app)
-├── script.js       # Resume parsing, letter generation, PDF export, saved letters
-└── README.md       # This file
-```
 
-## Getting Started
+---
+
+## Part 1: Browser Application
 
 ### Requirements
 
-- A modern web browser (Chrome, Edge, Firefox, or Safari)
-- An internet connection the first time you open the app, because the PDF and DOCX libraries are loaded from a CDN
+- Modern web browser (Chrome, Firefox, Edge, or Safari).
+- Internet connection for loading external libraries.
 
-### Running the App
+### How to Run
 
-1. Download or clone the project folder.
+1. Download or clone this repository.
 2. Open `index.html` in your browser.
-3. Click **Start designing** to open the app.
+3. Click **Start designing**.
+4. Upload your resume.
+5. Enter the job and company details.
+6. Select a cover letter template.
+7. Generate, edit, and download your cover letter.
 
-No build step, installation, or server is required. You can also run it with a simple local server:
+---
 
-```bash
-cd cover-letter-designer
-python -m http.server 8000
-```
+## Part 2: Agensi AI Agent Skill
 
-Then visit `http://localhost:8000` in your browser.
+The `agents-skill/` directory contains the AI agent skill package.
 
-## How to Use
+### Skill Features
 
-1. **Upload your resume.** Choose a PDF or DOCX file. The app extracts the text and fills in the fields. Check and correct them where needed.
-2. **Enter company details.** Provide the company name, job title, hiring manager (optional), job description, and key requirements (one per line).
-3. **Choose a template.** Select Classic, Modern, or Minimal.
-4. **Generate the letter.** Click **Generate cover letter**. The letter is written in a formal style and shown in the preview.
-5. **Edit and export.** Adjust the letter body if needed, then click **Download PDF**, **Save letter**, or **Copy text**.
+- Resume-based cover letter generation.
+- Job-description-based customization.
+- Professional writing and formatting.
+- Three cover letter design styles.
+- PDF document generation.
 
-## Tips for Best Results
+### Supported Templates
 
-- Paste the full job description. The app uses it to find skills that match your resume.
-- Write key requirements one per line. The first three are used in the letter.
-- Use one achievement or responsibility per line in the Experience field. Lines longer than about 40 characters are used as achievement sentences.
-- Review the generated text before sending. The letter is built from rules, not AI, so it may need small wording changes to sound natural for your situation.
+| Template | Description |
+|---|---|
+| Classic | Traditional and formal design |
+| Modern | Contemporary design with a navy header |
+| Minimal | Clean and simple layout |
 
-## Limitations
+### Requirements
 
-- **Scanned resumes are not supported.** Only resumes with selectable text can be read. If the extraction misses something, fill the field by hand.
-- **Parsing is rule-based.** Section headings such as "Skills", "Experience", and "Education" are detected by keyword. Unusual headings may need manual correction.
-- **Browser storage is local.** Saved letters are kept in your browser's local storage. Clearing browser data or using a different browser or device will remove them.
-- **Internet is needed for libraries.** The PDF.js, Mammoth, and jsPDF libraries load from a CDN. For fully offline use, download these files and update the script tags in `designer.html`.
-- **Simple PDF layout.** Long letters are split across pages automatically, but the layout does not include a photo or icons.
+- Python installed on the local system.
+- Python packages listed in `agents-skill/scripts/requirements.txt`.
+- An AI agent environment that supports the skill format.
 
-## Customising
+### Installation
 
-- **Colours and fonts:** Edit the CSS variables at the top of `styles.css` (for example, `--primary` and `--accent`).
-- **Letter wording:** Edit the `buildLetter` function in `script.js` to change the paragraphs, tone, or closing.
-- **Section detection:** Edit the `SECTION_PATTERNS` object in `script.js` to recognise other headings in your language.
-- **Templates:** Add a new `tpl-*` class in `styles.css`, a radio option in `designer.html`, and a matching branch in `exportPdf` in `script.js`.
+1. Open the `agents-skill/` directory.
+2. Follow the installation instructions in `SKILL.md`.
+3. Install the required Python packages.
+4. Provide the resume and job information in the documented input format.
+5. Follow the skill instructions to generate a cover letter.
 
-## Browser Compatibility
+For detailed instructions, see:
 
-The app is designed for current versions of Chrome, Edge, Firefox, and Safari. The `:has()` selector used to highlight the selected template card needs a recent browser. Older browsers will still work but will not highlight the selected card.
+- [Skill Instructions](agents-skill/SKILL.md)
+- [Skill Documentation](agents-skill/README.md)
+- [Input Format](agents-skill/references/input-format.md)
+
+---
+
+## Template Documentation
+
+The three template descriptions are available in:
+
+- [Classic Template](agents-skill/templates/classic.md)
+- [Modern Template](agents-skill/templates/modern.md)
+- [Minimal Template](agents-skill/templates/minimal.md)
+
+---
 
 ## Privacy
 
-All processing happens in your browser. Your resume and letters are not sent to any server. Saved letters are stored only in your browser's local storage, and you can delete them at any time with the **Delete** button.
+### Browser Application
 
-## Licence
+Resume information is processed locally in the browser. Saved letters are stored in browser local storage.
 
-This project is provided for personal use. Add your preferred licence (for example, MIT) before sharing it publicly.
+### AI Agent Skill
+
+The Python generator processes the supplied information locally. When using an AI agent, information provided to that agent may be processed according to that agent provider's privacy policies.
+
+---
+
+## Limitations
+
+- Scanned resumes without selectable text may not be parsed.
+- Resume extraction may require manual corrections.
+- Generated cover letters should always be reviewed before submission.
+- The AI agent skill currently generates PDF documents.
+- Python and its required packages must be installed to run the skill's local generator.
+
+---
+
+## Testing
+
+Before using the skill in production, test:
+
+- Resume information extraction.
+- Job-description matching.
+- Cover letter content accuracy.
+- All three template styles.
+- PDF generation.
+- Missing or invalid input handling.
+
+---
+
+## Agensi Submission
+
+The AI agent skill is prepared as a separate package for Agensi.
+
+The submission ZIP must contain `SKILL.md` directly at its root, with valid frontmatter containing a name and description.
+
+Supporting scripts, references, examples, and templates can be included in the ZIP.
+
+---
 
 ## Acknowledgements
 
-- [PDF.js](https://mozilla.github.io/pdf.js/) for reading PDF files
-- [Mammoth.js](https://github.com/mwilliamson/mammoth.js) for reading DOCX files
-- [jsPDF](https://github.com/parallax/jsPDF) for generating PDF documents
+- [PDF.js](https://mozilla.github.io/pdf.js/)
+- [Mammoth.js](https://github.com/mwilliamson/mammoth.js)
+- [jsPDF](https://github.com/parallax/jsPDF)
+
+---
+
+## Licence
+
+Add your preferred open-source licence before distributing the project.
+
+---
+
+**Project:** Cover Letter Generator  
+**Repository:** https://github.com/HarshGautam0/cover_letter_generator
